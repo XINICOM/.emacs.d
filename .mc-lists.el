@@ -56,4 +56,6 @@
 	mc--insert-letter-and-increase
 	mc--insert-number-and-increase
 	text-scale-adjust
+	undefined
+	wdired-finish-edit
 	))
