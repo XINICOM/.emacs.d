@@ -137,7 +137,8 @@
 
 
 (use-package indent-bars
-  :hook (lsp-mode . indent-bars-mode))
+  :hook ((lsp-mode . indent-bars-mode)
+	 (sh-mode . indent-bars-mode)))
 (setq indent-bars-color '("#d4d4d4" :blend 0.2)
       indent-bars-pattern "."
       indent-bars-width-frac 0.1
