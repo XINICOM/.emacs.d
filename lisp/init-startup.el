@@ -1,6 +1,7 @@
 ;; -*- lexical-binding: t; -*-
 
 (setq ring-bell-function 'ignore)
+(xterm-mouse-mode 1)
 
 ;; encoding
 (prefer-coding-system 'utf-8)
