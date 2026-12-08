@@ -13,6 +13,7 @@
 	crux-move-beginning-of-line
 	crux-smart-kill-line
 	electric-newline-and-maybe-indent
+	electric-pair-delete-pair
 	eval-print-last-sexp
 	evil-backward-char
 	evil-change
@@ -51,6 +52,7 @@
 	crux-find-user-init-file
 	evil-goto-first-line
 	evil-goto-mark-line
+	evil-mouse-drag-region
 	evil-undo
 	find-file
 	mc--insert-letter-and-increase

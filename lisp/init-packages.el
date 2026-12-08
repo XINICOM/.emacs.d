@@ -172,7 +172,9 @@
 
 
 (use-package magit)
-
+(require 'git-commit)
+(unless (server-running-p)
+  (server-start))
 
 (use-package multiple-cursors
   :bind (("C-M-n" . mc/mark-next-like-this)            ; 添加下一个匹配项
