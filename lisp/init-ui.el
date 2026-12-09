@@ -2,6 +2,20 @@
 
 (use-package vscode-dark-plus-theme
   :init (load-theme 'vscode-dark-plus t))
+
+;; font
+;; origin: https://www.bilibili.com/video/BV13g4y167Zn/?p=25&share_source=copy_web&vd_source=ab502ecc8ee90738e4605c93bdb6a080
+;; update: https://juejin.cn/post/7085254713595133960
+;; for me just need "Microsoft YaHei Mono-14"
+(set-face-attribute 'default nil :font "Consolas-26")
+(add-to-list 'default-frame-alist '(font . "Consolas-26") t)
+;; markdwon mode code blocks
+(custom-set-faces
+ '(markdown-code-face
+   ((t (:family "Consolas"
+	:height 1.0
+	:extend t )))))
+
 (custom-set-faces
  ;; 基础 8 色 (Normal)
  `(term-color-black   ((t (:foreground "#272B33" :background "#272B33"))))
@@ -45,13 +59,6 @@
 
 (toggle-frame-maximized)
 (add-to-list 'default-frame-alist '(fullscreen . maximized) t)
-
-;; font
-;; origin: https://www.bilibili.com/video/BV13g4y167Zn/?p=25&share_source=copy_web&vd_source=ab502ecc8ee90738e4605c93bdb6a080
-;; update: https://juejin.cn/post/7085254713595133960
-;; for me just need "Microsoft YaHei Mono-14"
-(set-face-attribute 'default nil :font "Consolas-26")
-(add-to-list 'default-frame-alist '(font . "Consolas-26") t)
 
 (setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode t)
