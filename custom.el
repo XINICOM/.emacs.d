@@ -27,6 +27,7 @@
  '(ansi-color-red ((t (:foreground "#E06C75" :background "#E06C75"))))
  '(ansi-color-white ((t (:foreground "#DCDFE4" :background "#DCDFE4"))))
  '(ansi-color-yellow ((t (:foreground "#E5C07B" :background "#E5C07B"))))
+ '(markdown-code-face ((t (:family "Consolas" :height 1.0 :extend t))))
  '(term-color-black ((t (:foreground "#272B33" :background "#272B33"))))
  '(term-color-blue ((t (:foreground "#61AFEF" :background "#61AFEF"))))
  '(term-color-cyan ((t (:foreground "#56B6C2" :background "#56B6C2"))))

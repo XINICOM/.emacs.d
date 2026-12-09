@@ -75,4 +75,16 @@
 ;; (advice-add 'evil-delete :around #'my/evil-delete-no-kill)
 
 
+(defun my/evil-change-cursor-in-terminal (shape)
+  (unless (display-graphic-p)
+    (send-string-to-terminal (format "\e[%d q" shape))))
+(add-hook 'evil-insert-state-entry-hook
+          (lambda () (my/evil-change-cursor-in-terminal 5)))
+(add-hook 'evil-insert-state-exit-hook
+          (lambda () (my/evil-change-cursor-in-terminal 1)))
+(add-hook 'evil-replace-state-entry-hook
+          (lambda () (my/evil-change-cursor-in-terminal 3)))
+(add-hook 'evil-replace-state-exit-hook
+          (lambda () (my/evil-change-cursor-in-terminal 1)))
+
 (provide 'init-evil)
