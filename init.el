@@ -17,6 +17,7 @@
 (require 'init-evil)
 
 
+(require 'ivy-tools)
 (require 'init-packages)
 
 

@@ -48,6 +48,7 @@
 (setq mc/cmds-to-run-once
       '(
 	compile
+	counsel-M-x
 	crux-duplicate-current-line-or-region
 	crux-find-user-init-file
 	evil-goto-first-line

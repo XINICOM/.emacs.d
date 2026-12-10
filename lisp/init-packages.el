@@ -9,37 +9,14 @@
 	 ("M-n" . drag-stuff-down)))
 
 
+;; useful tools
 (use-package crux
   :bind (("C-k" . crux-smart-kill-line)
      	 ("C-a" . crux-move-beginning-of-line)
          ("C-x ," . crux-find-user-init-file)
-	 ("C-S-d" . crux-duplicate-current-line-or-region)))
+	 ("C-c d" . crux-duplicate-current-line-or-region)))
 
 
-;; 1. 配置基础库 Ivy
-(use-package ivy
-  :ensure t
-  :config
-  (ivy-mode 1)
-  :custom
-  (ivy-use-virtual-buffers t)      ; 可选，将 recentf/书签纳入虚拟缓冲区
-  (enable-recursive-minibuffers t) ; 可选，允许在 minibuffer 中再次触发 minibuffer
-  )
-
-;; 2. 配置 Counsel（对 Emacs 命令的增强）
-(use-package counsel
-  :ensure t
-  :after ivy                       ; 关键：确保在 Ivy 加载后配置
-  :config
-  (counsel-mode 1)                 ; 启用 counsel-mode（会自动绑定部分常用键，如 M-x, C-x C-f）
-  )
-
-;; 3. 配置 Swiper（对搜索的增强）
-;; (use-package swiper
-;;   :ensure t
-;;   :after ivy                       ; 关键：确保在 Ivy 加载后配置
-;;   :bind
-;;   ("C-s" . swiper))
 
 
 (use-package company
@@ -55,28 +32,7 @@
                            (company-keywords :with company-yasnippet) 
 			   company-dabbrev-code
 			   company-dabbrev)))
-
-
 (setq lsp-format-buffer-on-save t)
-
-
-;; posframe
-(use-package ivy-posframe
-  :ensure t
-  :after (ivy counsel)
-  :config
-  (setq ivy-posframe-display-functions-alist
-        '(
-	  ;; (swiper . ivy-posframe-display-at-frame-center)
-          (complete-symbol . ivy-posframe-display-at-point)
-          (counsel-M-x . ivy-posframe-display-at-frame-center)
-          (counsel-find-file . ivy-posframe-display-at-frame-center)
-          (ivy-switch-buffer . ivy-posframe-display-at-frame-center)
-          (t . ivy-posframe-display-at-frame-center))))
-(add-hook 'after-init-hook
-          (lambda ()
-		(require 'ivy-posframe)
-		(ivy-posframe-mode 1)))
 
 
 (use-package ace-window
