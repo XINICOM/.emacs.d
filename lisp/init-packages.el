@@ -1,97 +1,77 @@
 ;; -*- lexical-binding: t; -*-
 
-
+;;; Package Debug
 (use-package restart-emacs)
 
+;; (setq use-package-compute-statistics t)
 
+;; (use-package benchmark-init
+;;   :init (benchmark-init/activate)
+;;   :hook (after-init . benchmark-init/deactivate))
+
+
+;;; Interaction
+(use-package ace-window
+  :bind (("C-x o" . ace-window)
+	 ("M-o"   . ace-window)))
+
+(use-package crux
+  :bind (("C-k"   . crux-smart-kill-line)
+     	 ("C-a"   . crux-move-beginning-of-line)
+         ("C-x ," . crux-find-user-init-file)
+	 ("C-c d" . crux-duplicate-current-line-or-region)))
+
+(use-package which-key
+  :config (which-key-mode t))
+
+
+;;; Editing Tools
 (use-package drag-stuff
   :bind (("M-p" . drag-stuff-up)
 	 ("M-n" . drag-stuff-down)))
 
-
-;; useful tools
-(use-package crux
-  :bind (("C-k" . crux-smart-kill-line)
-     	 ("C-a" . crux-move-beginning-of-line)
-         ("C-x ," . crux-find-user-init-file)
-	 ("C-c d" . crux-duplicate-current-line-or-region)))
+(use-package multiple-cursors
+  :bind (("C-M-n" . mc/mark-next-like-this)
+         ("C-M-p" . mc/mark-previous-like-this)))
 
 
-
-
+;;; Comp
 (use-package company
   :ensure t
-  :hook (after-init . global-company-mode)
-  :config
-  (setq company-case-sensitive nil)
-  (setq lsp-completion-provider :none)
-  (setq company-minimum-prefix-length 1
-        company-show-quick-access t
-        company-backends '((company-capf :with company-yasnippet)
-			   company-files
-                           (company-keywords :with company-yasnippet) 
-			   company-dabbrev-code
-			   company-dabbrev)))
-(setq lsp-format-buffer-on-save t)
+  :hook   (after-init . global-company-mode)
+  :config (setq company-case-sensitive nil)
+          (setq lsp-completion-provider 'none)
+          (setq company-minimum-prefix-length 1
+	        company-show-quick-access t
+	        company-backends '((company-capf :with company-yasnippet)
+	    		           company-files
+	    		           (company-keywords :with company-yasnippet) 
+	    		           company-dabbrev-code
+	    		           company-dabbrev)))
 
-
-(use-package ace-window
-  :bind (("C-x o" . 'ace-window)
-	 ("M-o" . 'ace-window)))
-
-
-(use-package kotlin-mode)
-
-(use-package lsp-pyright
-  :custom (lsp-pyright-langserver-command "pyright"))
-
-
-(use-package csharp-mode)
-
-;; 让 .cu 文件默认使用 c++-mode
-(add-to-list 'auto-mode-alist '("\\.cu\\'" . c++-mode))
-;; https://emacs-lsp.github.io/lsp-mode/page/installation/
+;;; LSP
 (use-package lsp-mode
-  :init
-  (setq lsp-keymap-prefix "C-c l")
-  :hook ((c-mode . lsp-deferred)
-         (c++-mode . lsp-deferred)
-         (kotlin-mode . lsp-deferred)
-         (python-mode . lsp-deferred)
-         (csharp-mode . lsp-deferred)
-         (js-mode . lsp-deferred)
-         (lsp-mode . lsp-enable-which-key-integration))
+  :init     (setq lsp-keymap-prefix "C-c l")
+  :hook     ((c-mode . lsp-deferred)
+             (c++-mode . lsp-deferred)
+             (lsp-mode . lsp-enable-which-key-integration))
   :commands (lsp lsp-deferred)
-  :custom (lsp-format-buffer-on-save nil)
-)
+  :custom   (lsp-format-buffer-on-save t))
+(add-to-list 'auto-mode-alist '("\\.cu\\'" . c++-mode))
 
 
-(use-package blacken
+;;; Template Manager
+(use-package yasnippet
   :ensure t
-  :hook (python-mode . blacken-mode)
-  :bind (:map python-mode-map
-              ("C-c l = =" . blacken-buffer))
-  :config (setq blacken-only-if-project-is-black-enabled nil))
+  :hook   (after-init . yas-global-mode))
 
-(with-eval-after-load 'lsp-mode
-    ;; 定义 kotlin-lsp 的启动命令
-    (defun lsp-kotlin-jb-start (port)
-	"启动官方 Kotlin LSP 并连接到指定端口。"
-	(list "D:/kotlin-server-263.6379.0.win/bin/intellij-server.exe"
-	      "--socket" (number-to-string port)))
-    ;; 注册自定义 LSP 客户端
-    (lsp-register-client
-	(make-lsp-client
-	    :new-connection (lsp-tcp-connection 'lsp-kotlin-jb-start)  ; 使用 TCP 连接模式
-	    :activation-fn (lsp-activate-on "kotlin")                  ; 在 Kotlin 文件中激活
-	    :priority 10                                               ; 优先级，高于默认服务器
-	    :server-id 'kotlin-jb-lsp)))                               ; 服务器唯一标识
-;; (use-package lsp-ui :commands lsp-ui-mode)
-;; (use-package lsp-ivy :commands lsp-ivy-workspace-symbol)
-;; (use-package lsp-treemacs :commands lsp-treemacs-errors-list)
-;; (use-package dap-mode)
+(use-package yasnippet-snippets
+  :ensure t
+  :after  yasnippet)
 
 
+
+;;; Visual Effect
 (use-package indent-bars
   :hook ((lsp-mode . indent-bars-mode)
 	 (sh-mode . indent-bars-mode)))
@@ -103,7 +83,7 @@
       indent-bars-color-by-depth nil
       indent-bars-highlight-current-depth nil 
       indent-bars-display-on-blank-lines t
-      indent-bars-starting-column 0)
+      indent-bars-starting-column 0)                
 (add-hook 'c++-mode-hook
 	  (lambda ()
 	    (setq-local indent-bars-spacing-override 4
@@ -117,39 +97,13 @@
 			indent-bars-no-descend-string nil
 			c-basic-offset 4)))
 
-(use-package yasnippet
-  :ensure t
-  :hook (after-init . yas-global-mode))
 
-
-(use-package yasnippet-snippets
-  :ensure t
-  :after yasnippet)
-
-
+;;; Version Manager
 (use-package magit)
-(require 'git-commit)
-(unless (server-running-p)
-  (server-start))
-
-(use-package multiple-cursors
-  :bind (("C-M-n" . mc/mark-next-like-this)            ; 添加下一个匹配项
-         ("C-M-p" . mc/mark-previous-like-this)        ; 添加上一个匹配项
-         ;; ("C-c C-<" . mc/mark-all-like-this)           
-         ;; ("C-S-c C-S-c" . mc/edit-lines)               
-         ;; ("C-S-<mouse-1>" . mc/add-cursor-on-click)))  
-))
-
-
-(use-package which-key
-    :config
-    (which-key-mode))
-
-
-;; (use-package benchmark-init
-;;   :init (benchmark-init/activate)
-;;   :hook (after-init . benchmark-init/deactivate))
-
+;Explicitly enable commit mode for lg using
+(use-package git-commit
+  :demand t
+  :config (global-git-commit-mode t))
+	 
 
 (provide 'init-packages)
-

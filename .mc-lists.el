@@ -12,6 +12,7 @@
 	comment-dwim
 	crux-move-beginning-of-line
 	crux-smart-kill-line
+	delete-horizontal-space
 	electric-newline-and-maybe-indent
 	electric-pair-delete-pair
 	eval-print-last-sexp
