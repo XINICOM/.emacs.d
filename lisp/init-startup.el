@@ -17,12 +17,7 @@
 (setq inhibit-startup-screen t)
 
 ;; scratch buffer
-(setq initial-scratch-message "\n\n;; This is *SCRATCH* buffer\n;; Remember to save after edited.")
-(add-hook 'emacs-startup-hook
-          (lambda ()
-            (when (get-buffer "*scratch*")
-              (with-current-buffer "*scratch*"
-                (beginning-of-buffer)))))
+(setq initial-scratch-message ";; This is *SCRATCH* buffer\n;; Remember to save after edited.\n\n")
 
 ;; customize
 (tool-bar-mode -1)
