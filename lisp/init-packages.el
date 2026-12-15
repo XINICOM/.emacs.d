@@ -98,9 +98,7 @@
 
 
 ;;; Version Manager
-(use-package magit)
-;Explicitly enable commit mode for lg using
-(use-package git-commit
+(use-package magit
   :demand t
   :config (global-git-commit-mode t))
 
