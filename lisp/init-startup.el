@@ -23,4 +23,8 @@
 (column-number-mode 1)
 (electric-pair-mode 1)
 
+;; default for typing
+(setq-default tab-width 4
+              indent-tabs-mode nil)
+
 (provide 'init-startup)

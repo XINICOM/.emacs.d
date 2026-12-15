@@ -57,11 +57,11 @@
   ;;   (kbd "U") 'dired-unmark-all-marks
   ;;   (kbd "t") 'dired-toggle-marks
   ;; )
- 
+
   (advice-add 'save-buffer :after
-  	    (lambda (&rest _)
-  	    (when (evil-insert-state-p)
-  		(evil-normal-state))))
+              (lambda (&rest _)
+              (when (evil-insert-state-p)
+                (evil-normal-state))))
 
   ;; drag-stuff
   (global-set-key (kbd "M-j") 'drag-stuff-down)

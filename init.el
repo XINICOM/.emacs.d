@@ -1,7 +1,7 @@
 ; -*- lexical-binding: t; -*-
 
 (add-to-list 'load-path
-	     (expand-file-name (concat user-emacs-directory "lisp")))
+             (expand-file-name (concat user-emacs-directory "lisp")))
 
 (require 'init-backup)
 

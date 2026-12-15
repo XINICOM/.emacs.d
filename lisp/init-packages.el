@@ -13,13 +13,13 @@
 ;;; Interaction
 (use-package ace-window
   :bind (("C-x o" . ace-window)
-	 ("M-o"   . ace-window)))
+         ("M-o"   . ace-window)))
 
 (use-package crux
   :bind (("C-k"   . crux-smart-kill-line)
-     	 ("C-a"   . crux-move-beginning-of-line)
+         ("C-a"   . crux-move-beginning-of-line)
          ("C-x ," . crux-find-user-init-file)
-	 ("C-c d" . crux-duplicate-current-line-or-region)))
+         ("C-c d" . crux-duplicate-current-line-or-region)))
 
 (use-package which-key
   :config (which-key-mode t))
@@ -28,7 +28,7 @@
 ;;; Editing Tools
 (use-package drag-stuff
   :bind (("M-p" . drag-stuff-up)
-	 ("M-n" . drag-stuff-down)))
+         ("M-n" . drag-stuff-down)))
 
 (use-package multiple-cursors
   :bind (("C-M-n" . mc/mark-next-like-this)
@@ -41,12 +41,12 @@
   :hook   (after-init . global-company-mode)
   :config (setq company-case-sensitive nil)
           (setq company-minimum-prefix-length 1
-	        company-show-quick-access t
-	        company-backends '((company-capf company-yasnippet)
-	    		           company-files
-	    		           (company-keywords :with company-yasnippet) 
-	    		           company-dabbrev-code
-	    		           company-dabbrev)))
+                company-show-quick-access t
+                company-backends '((company-capf company-yasnippet)
+                                   company-files
+                                   (company-keywords :with company-yasnippet)
+                                   company-dabbrev-code
+                                   company-dabbrev)))
 
 ;;; LSP
 (use-package lsp-mode
@@ -73,28 +73,28 @@
 ;;; Visual Effect
 (use-package indent-bars
   :hook ((lsp-mode . indent-bars-mode)
-	 (sh-mode . indent-bars-mode)))
+         (sh-mode . indent-bars-mode)))
 (setq indent-bars-color '("#d4d4d4" :blend 0.2)
       indent-bars-pattern "."
       indent-bars-width-frac 0.1
       indent-bars-pad-frac 0.1
       indent-bars-zigzag nil
       indent-bars-color-by-depth nil
-      indent-bars-highlight-current-depth nil 
+      indent-bars-highlight-current-depth nil
       indent-bars-display-on-blank-lines t
-      indent-bars-starting-column 0)                
+      indent-bars-starting-column 0)
 (add-hook 'c++-mode-hook
-	  (lambda ()
-	    (setq-local indent-bars-spacing-override 4
-			indent-bars-no-descend-lists nil
-			indent-bars-no-descend-string nil
-			c-basic-offset 4)))
+          (lambda ()
+            (setq-local indent-bars-spacing-override 4
+                        indent-bars-no-descend-lists nil
+                        indent-bars-no-descend-string nil
+                        c-basic-offset 4)))
 (add-hook 'c-mode-hook
-	  (lambda ()
-	    (setq-local indent-bars-spacing-override 4
-			indent-bars-no-descend-lists nil
-			indent-bars-no-descend-string nil
-			c-basic-offset 4)))
+          (lambda ()
+            (setq-local indent-bars-spacing-override 4
+                        indent-bars-no-descend-lists nil
+                        indent-bars-no-descend-string nil
+                        c-basic-offset 4)))
 
 
 ;;; Version Manager
@@ -103,6 +103,6 @@
 (use-package git-commit
   :demand t
   :config (global-git-commit-mode t))
-	 
+
 
 (provide 'init-packages)
