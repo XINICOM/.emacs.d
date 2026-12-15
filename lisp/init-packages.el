@@ -40,10 +40,9 @@
   :ensure t
   :hook   (after-init . global-company-mode)
   :config (setq company-case-sensitive nil)
-          (setq lsp-completion-provider 'none)
           (setq company-minimum-prefix-length 1
 	        company-show-quick-access t
-	        company-backends '((company-capf :with company-yasnippet)
+	        company-backends '((company-capf company-yasnippet)
 	    		           company-files
 	    		           (company-keywords :with company-yasnippet) 
 	    		           company-dabbrev-code
@@ -51,7 +50,8 @@
 
 ;;; LSP
 (use-package lsp-mode
-  :init     (setq lsp-keymap-prefix "C-c l")
+  :init     (setq lsp-keymap-prefix "C-c l"
+                  lsp-completion-provider :none)
   :hook     ((c-mode . lsp-deferred)
              (c++-mode . lsp-deferred)
              (lsp-mode . lsp-enable-which-key-integration))
@@ -68,7 +68,6 @@
 (use-package yasnippet-snippets
   :ensure t
   :after  yasnippet)
-
 
 
 ;;; Visual Effect
