@@ -58,6 +58,9 @@
   :commands (lsp lsp-deferred)
   :custom   (lsp-format-buffer-on-save t))
 (add-to-list 'auto-mode-alist '("\\.cu\\'" . c++-mode))
+(use-package yaml-mode
+  :mode ("\\.clangd\\'" . yaml-mode))
+;; (add-to-list 'auto-mode-alist '("\\.clangd\\'" . yaml-mode))
 
 
 ;;; Template Manager
