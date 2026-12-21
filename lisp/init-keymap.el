@@ -22,4 +22,8 @@
   (forward-line -1))
 (global-set-key (kbd "C-o") 'my-open-line-above)
 
+;; use ibuffer instead of buffer menu
+(keymap-global-set "C-x C-b" 'ibuffer)
+
+
 (provide 'init-keymap)
