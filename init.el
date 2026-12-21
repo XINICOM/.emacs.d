@@ -5,7 +5,6 @@
 
 (require 'init-backup)
 
-
 (require 'init-const)
 
 
@@ -19,6 +18,13 @@
 
 (require 'ivy-tools)
 (require 'init-packages)
+
+;; dired use C-x M-o to hide hidden files and dirs
+(with-eval-after-load 'dired
+  (require 'dired-x))
+(with-eval-after-load 'dired-x
+  (setq dired-omit-files
+	(concat dired-omit-files "\\|^\\..+$")))
 
 
 (require 'init-funcs)

@@ -9,6 +9,9 @@
 ;; for me just need "Microsoft YaHei Mono-14"
 (set-face-attribute 'default nil :font "Consolas-26")
 (add-to-list 'default-frame-alist '(font . "Consolas-26") t)
+;; (set-face-attribute 'default nil :font "Iosevka Term SS03-26")
+;; (add-to-list 'default-frame-alist '(font . "Iosevka Term SS03-26") t)
+
 ;; markdwon mode code blocks
 (custom-set-faces
  '(markdown-code-face
