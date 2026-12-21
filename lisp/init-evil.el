@@ -48,6 +48,14 @@
     (kbd "[e") 'flymake-goto-prev-error
   )
 
+  (with-eval-after-load 'ibuffer
+    (evil-define-key 'emacs ibuffer-mode-map
+      (kbd "j")   'ibuffer-forward-line
+      (kbd "k")   'ibuffer-backward-line
+      (kbd "J")   'ibuffer-jump-to-buffer
+      (kbd "K")   'ibuffer-do-kill-lines
+      (kbd "M-o") 'ace-window))
+
 
   (advice-add 'save-buffer :after
               (lambda (&rest _)
