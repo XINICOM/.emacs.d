@@ -26,6 +26,25 @@
   (setq dired-omit-files
 	    (concat dired-omit-files "\\|^\\..+$")))
 
+;; compilation mode
+(setq compilation-scroll-output nil)
+(require 'ansi-color)
+(add-hook 'compilation-filter-hook 'ansi-color-compilation-filter)
+
+(with-eval-after-load 'compile
+  ;; (push 'rg-line compilation-error-regexp-alist)
+  ;; (push '(rg-line "^\\([0-9]+\\):" nil 1) compilation-error-regexp-alist-alist)
+  ;; (push 'rg-file-line compilation-error-regexp-alist)
+  ;; (push '(rg-file-line "^\\([a-zA-Z0-9\\./_-]+\\)\n\\([0-9]+\\):" 1 2) compilation-error-regexp-alist-alist)
+  (add-to-list 'compilation-error-regexp-alist
+               'rg-file-line t)
+  (add-to-list 'compilation-error-regexp-alist-alist
+               '(rg-file-line "^\\([a-zA-Z0-9\\./_-]+\\)\n\\([0-9]+\\):" 1 2) t)
+  (add-to-list 'compilation-error-regexp-alist
+               'rg-line t)
+  (add-to-list 'compilation-error-regexp-alist-alist
+               '(rg-line "^\\([0-9]+\\):" nil 1) t))
+
 
 
 (require 'init-funcs)

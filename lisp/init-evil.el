@@ -48,6 +48,12 @@
     (kbd "[e") 'flymake-goto-prev-error
   )
 
+  (with-eval-after-load 'compile
+    (evil-define-key 'motion compilation-mode-map
+      (kbd "n") 'next-error-no-select
+      (kbd "p") 'previous-error-no-select
+      (kbd "g") 'recompile))
+
   (with-eval-after-load 'ibuffer
     (evil-define-key 'emacs ibuffer-mode-map
       (kbd "j")   'ibuffer-forward-line
