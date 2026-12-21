@@ -39,24 +39,15 @@
     (kbd "C-M-k") 'mc/mark-previous-like-this
   )
 
+  (evil-define-key '(normal visual) 'company-mode-map
+    (kbd "<tab>") 'company-indent-for-tab-command)
+
   ;; evil key map
   (evil-define-key 'normal 'flymake-mode
     (kbd "]e") 'flymake-goto-next-error
     (kbd "[e") 'flymake-goto-prev-error
   )
 
-  ;; dired mode
-  ;; (evil-define-key 'override 'dired-mode
-  ;;   (kbd "+") 'dired-create-directory
-  ;;   (kbd "d") 'dired-flag-file-deletion
-  ;;   (kbd "R") 'dired-do-rename
-  ;;   (kbd "C") 'dired-do-copy
-  ;;   (kbd "g") 'revert-buffer
-  ;;   (kbd "x") 'dired-do-flagged-delete
-  ;;   (kbd "u") 'dired-unmark
-  ;;   (kbd "U") 'dired-unmark-all-marks
-  ;;   (kbd "t") 'dired-toggle-marks
-  ;; )
 
   (advice-add 'save-buffer :after
               (lambda (&rest _)

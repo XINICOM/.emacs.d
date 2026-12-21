@@ -24,7 +24,8 @@
   (require 'dired-x))
 (with-eval-after-load 'dired-x
   (setq dired-omit-files
-	(concat dired-omit-files "\\|^\\..+$")))
+	    (concat dired-omit-files "\\|^\\..+$")))
+
 
 
 (require 'init-funcs)
