@@ -19,6 +19,15 @@
 (require 'ivy-tools)
 (require 'init-packages)
 
+;; Help buffer
+(defun my/display-help-select (buffer alist)
+  (when-let ((win (display-buffer-pop-up-window buffer alist)))
+    (when win
+      (select-window win))))
+(add-to-list 'display-buffer-alist
+             '("\\*Help\\*" . (my/display-help-select)))
+
+
 ;; dired use C-x M-o to hide hidden files and dirs
 (with-eval-after-load 'dired
   (require 'dired-x))
@@ -28,8 +37,17 @@
 
 ;; compilation mode
 (setq compilation-scroll-output nil)
+(setq compilation-auto-jump-to-first-error nil)
+
 (require 'ansi-color)
 (add-hook 'compilation-filter-hook 'ansi-color-compilation-filter)
+
+(add-hook 'compilation-mode-hook
+          (lambda ()
+            (run-with-timer 0.05 nil
+                            (lambda ()
+                              (when-let ((win (get-buffer-window "*compilation*")))
+                                (select-window win))))))
 
 (with-eval-after-load 'compile
   (add-to-list 'compilation-error-regexp-alist
