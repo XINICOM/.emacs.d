@@ -60,7 +60,8 @@
 (add-to-list 'auto-mode-alist '("\\.cu\\'" . c++-mode))
 (use-package yaml-mode
   :mode ("\\.clangd\\'" . yaml-mode))
-;; (add-to-list 'auto-mode-alist '("\\.clangd\\'" . yaml-mode))
+(use-package lua-mode
+  :mode ("\\.lua\\'" . lua-mode))
 
 
 ;;; Template Manager
