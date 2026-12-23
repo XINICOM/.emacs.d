@@ -76,8 +76,11 @@
 
 ;;; Visual Effect
 (use-package indent-bars
+  :custom (setq indent-bars-treesit-support t
+                indent-bars-treesit-wrap '((elisp list)))
   :hook ((lsp-mode . indent-bars-mode)
-         (sh-mode . indent-bars-mode)))
+         (sh-mode . indent-bars-mode)
+         (emacs-lisp-mode . indent-bars-mode)))
 (setq indent-bars-color '("#d4d4d4" :blend 0.2)
       indent-bars-pattern "."
       indent-bars-width-frac 0.1
@@ -99,7 +102,13 @@
                         indent-bars-no-descend-lists nil
                         indent-bars-no-descend-string nil
                         c-basic-offset 4)))
-
+(add-hook 'emacs-lisp-mode-hook
+          (lambda ()
+            (setq-local indent-bars-no-descend-lists 'skip)))
+(add-hook 'emacs-lisp-mode-hook
+          (lambda ()
+            (when (treesit-language-available-p 'elisp)
+              (treesit-parser-create 'elisp))))
 
 ;;; Version Manager
 (use-package magit

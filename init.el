@@ -24,6 +24,7 @@
   (when-let ((win (display-buffer-pop-up-window buffer alist)))
     (when win
       (select-window win))))
+
 (add-to-list 'display-buffer-alist
              '("\\*Help\\*" . (my/display-help-select)))
 
@@ -63,6 +64,13 @@
 ;; shell
 (setq explicit-bash-args '("--rcfile" "~/.bashrc-for-emacs-shell.sh" "-i"))
 
+
+;; tree-sitter
+(add-to-list 'treesit-extra-load-path "~/.local/share/tree-sitter/grammars/")
+;; (setq treesit--install-language-grammar-full-clone t)
+;; (setq treesit-language-source-alist
+;;       '((elisp "https://github.com/Wilfred/tree-sitter-elisp" nil nil nil nil
+;;                "d7f9ae238b4e0e085e95b7206578f84124864f15"))
 
 (require 'init-funcs)
 
