@@ -38,6 +38,7 @@
 ;;; Comp
 (use-package company
   :ensure t
+  :custom (setq company-global-modes '(not gud-mode))
   :hook   (after-init . global-company-mode)
   :config (setq company-case-sensitive nil)
           (setq company-minimum-prefix-length 1
@@ -47,6 +48,9 @@
                                    (company-keywords :with company-yasnippet)
                                    company-dabbrev-code
                                    company-dabbrev)))
+(add-hook 'shell-mode-hook
+          (lambda ()
+            (setq-local company-backends '(company-capf))))
 
 ;;; LSP
 (use-package lsp-mode
