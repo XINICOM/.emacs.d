@@ -14,13 +14,13 @@
 (global-set-key (kbd "M-] e") 'flymake-goto-next-error)
 (global-set-key (kbd "M-[ e") 'flymake-goto-prev-error)
 
-(defun my-open-line-above ()
-  "在当前行上方插入空行"
+(defun my/open-line-above ()
+  "Insert new line above the cursor."
   (interactive)
   (move-beginning-of-line nil)
   (newline-and-indent)
   (forward-line -1))
-(global-set-key (kbd "C-o") 'my-open-line-above)
+(keymap-global-set "C-o" 'my/open-line-above)
 
 ;; use ibuffer instead of buffer menu
 (keymap-global-set "C-x C-b" 'ibuffer)
