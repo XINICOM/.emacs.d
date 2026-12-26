@@ -60,6 +60,10 @@
 ;;   (setq vterm-color-white   '("#DCDFE4" "#DCDFE4")))
 
 
+;; shell mode prompt color
+(set-face-attribute 'minibuffer-prompt nil :foreground "#5EABEB")
+
+
 (toggle-frame-maximized)
 (add-to-list 'default-frame-alist '(fullscreen . maximized) t)
 
