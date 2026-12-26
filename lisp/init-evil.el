@@ -22,6 +22,11 @@
   (newline-and-indent)
   (forward-line -1))
 (with-eval-after-load 'evil
+  (define-key evil-normal-state-map [remap yank-pop] nil)
+  (define-key evil-visual-state-map [remap yank-pop] nil)
+  (define-key evil-insert-state-map [remap yank-pop] nil)
+  (define-key evil-motion-state-map [remap yank-pop] nil)
+  
   ;; reset some key I setted in emacs
   (evil-define-key '(normal visual insert motion) 'global
     (kbd "C-f") 'forward-char
@@ -34,6 +39,7 @@
     ;; (kbd "C-j") 'newline-and-indent
     (kbd "C-o") 'my-open-line-above
     (kbd "C-y") 'yank
+    (kbd "M-y") 'yank-pop
 
     (kbd "C-M-j") 'mc/mark-next-like-this
     (kbd "C-M-k") 'mc/mark-previous-like-this
