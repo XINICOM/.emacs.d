@@ -24,6 +24,7 @@
 
 ;; use ibuffer instead of buffer menu
 (keymap-global-set "C-x C-b" 'ibuffer)
+(keymap-global-set "C-x b" 'consult-buffer)
 
 
 (provide 'init-keymap)

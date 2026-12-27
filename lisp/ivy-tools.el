@@ -1,6 +1,7 @@
 ;; -*- lexical-binding: t; -*-
 
 ;;; Ivy Tools
+
 (use-package ivy
   :ensure t
   :hook   (after-init . ivy-mode)

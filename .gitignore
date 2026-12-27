@@ -2,7 +2,10 @@
 /elpa/
 /straight/
 .cache/
+
 history.el
+history
+*.eld
 
 # byte
 *.elc

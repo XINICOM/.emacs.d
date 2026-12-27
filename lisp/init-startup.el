@@ -30,4 +30,7 @@
 (setq-default tab-width 4
               indent-tabs-mode nil)
 
+;; remember recent file
+(recentf-mode 1)
+
 (provide 'init-startup)

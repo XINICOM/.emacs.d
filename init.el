@@ -16,7 +16,8 @@
 (require 'init-evil)
 
 
-(require 'ivy-tools)
+;; (require 'ivy-tools)
+(require 'voc-tools)
 (require 'init-packages)
 
 ;; Help buffer

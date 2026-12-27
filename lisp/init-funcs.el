@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (require 'ansi-color)
 (defun display-ansi-colors ()
     "Interpret ANSI color escape sequences in the current buffer."
