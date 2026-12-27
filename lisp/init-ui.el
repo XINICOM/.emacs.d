@@ -3,6 +3,11 @@
 (use-package vscode-dark-plus-theme
   :init (load-theme 'vscode-dark-plus t))
 
+;; (add-to-list 'custom-theme-load-path
+;;              (expand-file-name (concat user-emacs-directory "custom-themes")))
+;; (load-theme 'one-half-dark t)
+
+
 ;; font
 ;; origin: https://www.bilibili.com/video/BV13g4y167Zn/?p=25&share_source=copy_web&vd_source=ab502ecc8ee90738e4605c93bdb6a080
 ;; update: https://juejin.cn/post/7085254713595133960
