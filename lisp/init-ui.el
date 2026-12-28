@@ -12,10 +12,21 @@
 ;; origin: https://www.bilibili.com/video/BV13g4y167Zn/?p=25&share_source=copy_web&vd_source=ab502ecc8ee90738e4605c93bdb6a080
 ;; update: https://juejin.cn/post/7085254713595133960
 ;; for me just need "Microsoft YaHei Mono-14"
+
+;; choose a font ===============================================================
 (set-face-attribute 'default nil :font "Consolas-26")
 (add-to-list 'default-frame-alist '(font . "Consolas-26") t)
+
+;; (set-face-attribute 'default nil :font "Microsoft Yahei Mono-26")
+;; (add-to-list 'default-frame-alist '(font . "Microsoft Yahei Mono-26") t)
+;; (setq line-spacing (cons 4 2))
+
+;; (set-face-attribute 'default nil :font "Maple Mono NF" :height 250)
+;; (add-to-list 'default-frame-alist '(font . "Maple Mono NF") t)
+
 ;; (set-face-attribute 'default nil :font "Iosevka Term SS03-26")
 ;; (add-to-list 'default-frame-alist '(font . "Iosevka Term SS03-26") t)
+;; =============================================================================
 
 ;; markdwon mode code blocks
 (custom-set-faces
@@ -67,7 +78,12 @@
 
 ;; shell mode prompt color
 (set-face-attribute 'minibuffer-prompt nil :foreground "#5EABEB")
-
+;; link and button face
+(set-face-attribute 'link nil
+                    :foreground 'unspecified
+                    :family 'unspecified
+                    :underline '(:position t)
+                    :slant 'italic)
 
 (toggle-frame-maximized)
 (add-to-list 'default-frame-alist '(fullscreen . maximized) t)

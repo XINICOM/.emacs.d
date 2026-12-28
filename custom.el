@@ -6,7 +6,9 @@
  ;; If there is more than one, they won't work right.
  '(auth-source-save-behavior nil)
  '(package-selected-packages
-   '(lua-mode ace-window benchmark-init company crux drag-stuff ivy-posframe magit restart-emacs smart-mode-line vscode-dark-plus-theme)))
+   '(ace-window benchmark-init company crux drag-stuff ivy-posframe
+                ligature lua-mode magit restart-emacs smart-mode-line
+                vscode-dark-plus-theme)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
