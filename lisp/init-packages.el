@@ -36,9 +36,14 @@
 
 
 ;;; Comp
+;; choose `company' or `consult' ===============================================
+
 (use-package company
   :ensure t
-  :custom (setq company-global-modes '(not gud-mode))
+  :custom 
+  (company-global-modes '(not gud-mode))
+  (company-global-minibuffer nil)
+  (company-idle-delay nil)
   :hook   (after-init . global-company-mode)
   :config (setq company-case-sensitive nil)
           (setq company-minimum-prefix-length 1
@@ -48,9 +53,18 @@
                                    (company-keywords :with company-yasnippet)
                                    company-dabbrev-code
                                    company-dabbrev)))
+(setq tab-always-indent 'complete)
 (add-hook 'shell-mode-hook
           (lambda ()
             (setq-local company-backends '(company-capf))))
+
+;; < `company' | `consult' > ===================================================
+
+;; (setq tab-always-indent 'complete
+;;       vertico-buffer-mode t)
+
+;; =============================================================================
+
 
 ;;; LSP
 (use-package lsp-mode

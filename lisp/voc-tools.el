@@ -46,8 +46,11 @@
   :custom
   (completion-styles '(orderless basic))
   (completion-category-overrides '((file (styles partial-completion))))
+  (completion-pcm-leading-wildcard t)
+  (orderless-smart-case t)
   (read-file-name-completion-ignore-case t)
-  (completion-pcm-leading-wildcard t))
+  (orderless-matching-styles '(orderless-flex))
+)
 
 
 ;;; consult
@@ -57,3 +60,4 @@
 
 
 (provide 'voc-tools)
+
