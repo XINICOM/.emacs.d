@@ -21,8 +21,11 @@
 ;; (add-to-list 'default-frame-alist '(font . "Microsoft Yahei Mono-26") t)
 ;; (setq line-spacing (cons 4 2))
 
-;; (set-face-attribute 'default nil :font "Maple Mono NF" :height 250)
-;; (add-to-list 'default-frame-alist '(font . "Maple Mono NF") t)
+;; (add-to-list 'default-frame-alist '(font . "Maple Mono NF CN-22") t)
+;; (set-face-attribute 'default nil :font "Maple Mono NF CN-22")
+;; (set-fontset-font "fontset-default" 'latin (font-spec :family "Maple Mono NF CN") nil 'prepend)
+;; (set-fontset-font "fontset-default" 'symbol (font-spec :family "Maple Mono NF CN") nil 'prepend)
+;; (set-fontset-font "fontset-default" 'han (font-spec :family "Maple Mono NF CN") nil 'prepend)
 
 ;; (set-face-attribute 'default nil :font "Iosevka Term SS03-26")
 ;; (add-to-list 'default-frame-alist '(font . "Iosevka Term SS03-26") t)

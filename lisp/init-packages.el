@@ -40,7 +40,7 @@
 
 (use-package company
   :ensure t
-  :custom 
+  :custom
   (company-global-modes '(not gud-mode))
   (company-global-minibuffer nil)
   (company-idle-delay nil)
@@ -74,7 +74,8 @@
              (c++-mode . lsp-deferred)
              (lsp-mode . lsp-enable-which-key-integration))
   :commands (lsp lsp-deferred)
-  :custom   (lsp-format-buffer-on-save t))
+  ;; :custom   (lsp-format-buffer-on-save t)
+)
 (add-to-list 'auto-mode-alist '("\\.cu\\'" . c++-mode))
 (use-package yaml-mode
   :mode ("\\.clangd\\'" . yaml-mode))
@@ -114,7 +115,7 @@
 (add-hook 'c-mode-hook
           (lambda ()
             (setq-local indent-bars-spacing-override 4
-                        indent-bars-no-descend-lists nil
+                        indent-bars-no-descend-lists 'skip
                         indent-bars-no-descend-string nil
                         c-basic-offset 4)))
 

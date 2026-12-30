@@ -22,11 +22,13 @@
   (newline-and-indent)
   (forward-line -1))
 (with-eval-after-load 'evil
+  (evil-set-initial-state 'image-mode 'emacs)
+
   (define-key evil-normal-state-map [remap yank-pop] nil)
   (define-key evil-visual-state-map [remap yank-pop] nil)
   (define-key evil-insert-state-map [remap yank-pop] nil)
   (define-key evil-motion-state-map [remap yank-pop] nil)
-  
+
   ;; reset some key I setted in emacs
   (evil-define-key '(normal visual insert motion) 'global
     (kbd "C-f") 'forward-char
