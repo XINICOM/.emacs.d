@@ -125,5 +125,11 @@
   :demand t
   :config (global-git-commit-mode t))
 
+(defun my/magit-disable-global-hl-line ()
+  (when (derived-mode-p 'magit-mode)
+    (make-local-variable 'global-hl-line-mode)
+    (setq global-hl-line-mode nil)))
+(add-hook 'after-change-major-mode-hook #'my/magit-disable-global-hl-line)
+
 
 (provide 'init-packages)

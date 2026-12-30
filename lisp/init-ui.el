@@ -31,6 +31,58 @@
 ;; (add-to-list 'default-frame-alist '(font . "Iosevka Term SS03-26") t)
 ;; =============================================================================
 
+;;; magit color
+;;;; heading
+
+;; when set mark
+(set-face-attribute 'magit-diff-lines-heading nil
+                    :foreground "#D4D4D4"
+                    :background "#007ACC")
+(set-face-attribute 'magit-diff-lines-boundary nil
+                    :inherit 'magit-diff-lines-heading)
+
+;; section
+(set-face-attribute 'magit-section-heading nil
+                    :weight 'bold)
+(set-face-attribute 'magit-section-highlight nil
+                    :weight 'bold)
+
+;; file
+(set-face-attribute 'magit-diff-file-heading nil
+                    :weight 'bold
+                    :foreground "#4B88BA"
+                    :background 'unspecified)
+(set-face-attribute 'magit-diff-file-heading-highlight nil
+                    :weight 'bold
+                    :foreground "#599ED8"
+                    :background "#252526")
+
+;; hunk
+(set-face-attribute 'magit-diff-hunk-heading nil
+                    :weight 'bold
+                    :foreground "#4B88BA"
+                    :background 'unspecified)
+(set-face-attribute 'magit-diff-hunk-heading-highlight nil
+                    :weight 'bold
+                    :foreground "#599ED8"
+                    :background "#252526")
+
+;; context
+(set-face-attribute 'magit-diff-context-highlight nil
+                    :foreground "#AEAFAD"
+                    :background "#252526")
+(set-face-attribute 'magit-diff-context nil
+                    :background 'unspecified)
+
+;; add remove
+(set-face-attribute 'magit-diff-removed nil
+                    :foreground "#E06C75"
+                    :background 'unspecified)
+(set-face-attribute 'magit-diff-added nil
+                    :foreground "#98C379"
+                    :background 'unspecified)
+
+
 ;; markdwon mode code blocks
 (custom-set-faces
  '(markdown-code-face
@@ -83,8 +135,8 @@
 (set-face-attribute 'minibuffer-prompt nil :foreground "#5EABEB")
 ;; link and button face
 (set-face-attribute 'link nil
-                    :foreground 'unspecified
                     :family 'unspecified
+                    :foreground "#5EABEB"
                     :underline '(:position t)
                     :slant 'italic)
 
