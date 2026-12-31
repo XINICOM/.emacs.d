@@ -81,6 +81,12 @@
 (set-face-attribute 'magit-diff-added nil
                     :foreground "#98C379"
                     :background 'unspecified)
+(set-face-attribute 'magit-diff-added-highlight nil
+                    :foreground "#F4F4F4"
+                    :background "#658251")
+(set-face-attribute 'magit-diff-removed-highlight nil
+                    :foreground "#F4F4F4"
+                    :background "#95484E")
 
 
 ;; markdwon mode code blocks

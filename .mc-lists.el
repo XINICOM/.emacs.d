@@ -10,6 +10,7 @@
         c-electric-semi&comma
         c-electric-slash
         c-electric-star
+        c-indent-line-or-region
         comment-dwim
         company-indent-for-tab-command
         consult-yank-from-kill-ring
