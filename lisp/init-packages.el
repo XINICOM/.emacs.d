@@ -61,7 +61,10 @@
 ;; < `company' | `consult' > ===================================================
 
 ;; (setq tab-always-indent 'complete
-;;       vertico-buffer-mode t)
+;;       c-tab-always-indent 'complete)
+;; (add-hook 'c-mode-hook
+;;           (lambda ()
+;;             (local-set-key (kbd "TAB") 'indent-for-tab-command)))
 
 ;; =============================================================================
 
